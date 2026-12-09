@@ -6,6 +6,7 @@ import Logo from '@/_assets/logo';
 import { bebas, lobster } from '@/_styles/partyFonts';
 
 import styles from './styles.module.sass';
+import TicketButton from './TicketButton';
 
 const title = 'New Year Party: New Year == Old Code';
 const description = 'IT Connect Belgrade community New Year party in 50s–60s style: rock-n-roll, dancing, contests, food and drinks. December 19, central Belgrade.';
@@ -87,6 +88,7 @@ export default function NewYearPartyPage() {
         </h1>
         <p className={styles.slogan}>Legacy Code, Legendary Party!</p>
         <p className={styles.badge}>December 19 · Belgrade</p>
+        <TicketButton placement="hero" />
         <ChatButtons />
       </header>
 
@@ -138,9 +140,9 @@ export default function NewYearPartyPage() {
           <p className={styles.cardLabel}>Admit one</p>
           <p className={styles.price}>3000 RSD</p>
           <p className={styles.text}>
-            We all chip in. Your contribution is your registration for the party.
-            Join one of the event chats for further details.
+            Buy your ticket online, then join one of the event chats for further details.
           </p>
+          <TicketButton placement="ticket" />
           <ChatButtons />
         </div>
       </section>
