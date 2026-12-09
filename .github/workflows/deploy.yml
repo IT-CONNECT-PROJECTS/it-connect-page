@@ -1,6 +1,6 @@
 # Vercel project and this GitHub repo belong to different accounts, so Vercel
 # does not build on push. This workflow calls the Vercel Deploy Hook instead.
-# The hook URL is a secret: Settings → Secrets and variables → Actions → VERCEL_DEPLOY_HOOK.
+# The hook URL is a secret: Settings → Secrets and variables → Actions → AUTODEPLOY.
 name: Deploy to Vercel
 
 on:
@@ -19,10 +19,10 @@ jobs:
     steps:
       - name: Call Vercel Deploy Hook
         env:
-          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+          HOOK: ${{ secrets.AUTODEPLOY }}
         run: |
           if [ -z "$HOOK" ]; then
-            echo "::error::Secret VERCEL_DEPLOY_HOOK is not set"
+            echo "::error::Secret AUTODEPLOY is not set"
             exit 1
           fi
           curl -fsS -X POST "$HOOK" -o /dev/null
