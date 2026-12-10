@@ -22,6 +22,17 @@ const nextConfig: NextConfig = {
       { source: '/back-office/:path*', headers: noIndex },
       { source: '/login', headers: noIndex },
       { source: '/merch', headers: noIndex },
+      { source: '/go/:slug', headers: noIndex },
+    ];
+  },
+  async rewrites() {
+    // Short links created by organizers in the Telegram bot (/link).
+    // n8n records the click and answers with a redirect to the full URL.
+    return [
+      {
+        source: '/go/:slug',
+        destination: 'https://n8n.itconnect.community/webhook/go?s=:slug',
+      },
     ];
   },
   async redirects() {
