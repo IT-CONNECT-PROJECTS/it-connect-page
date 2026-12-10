@@ -48,7 +48,7 @@ export const events: (Meetup | Network)[] = [
     image: 'https://res.cloudinary.com/dtecpsig5/image/upload/v1777155217/it-connect/6vAU76_zSRIwzECBR98A3KrSDGzgMfZIGDkRcOvD74nMPuQENLWB5_34oQAlXUCnlcsZHea4AT15uwn5FG5vlA_3D_3D_e2pkww.jpg'
   },
   {
-    title: 'IT Conect Reality Check',
+    title: 'IT Connect Reality Check',
     date: '06.12.2025',
     statistic: {
       speakers: 3,
