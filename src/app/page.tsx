@@ -17,6 +17,7 @@ import SponsorsSection from '@/_sections/sponsorsSection';
 import MobileNavigation from '@/_sections/_mobileNavigation';
 import TedxSection from '@/_sections/_tedxSection';
 import NewYearSection from '@/_sections/_newYearSection';
+import DemoDaySection from '@/_sections/_demoDaySection';
 
 import { contactsArray } from '@/_sections/contactsSection';
 import { imagePrefix } from '@/_consts';
@@ -89,6 +90,7 @@ export default function Home() {
           {/* <ClosestEventSection /> — summer pause */}
           {/* <StandupFestSection /> — event ended */}
           <ImpactSection />
+          <DemoDaySection />
           <div id="formats" />
           <FormatsSection />
           <HistorySignSection />

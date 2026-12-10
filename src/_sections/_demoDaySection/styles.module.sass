@@ -1,0 +1,68 @@
+// Home page colors
+$deepPurple: #3F195B
+$purple: #7030A0
+$cyan: #00D6E6
+$white: #ffffff
+$light: #E4E4E4
+$ink: #222222
+
+.section
+  width: 100%
+  max-width: 1312px
+  margin: 0 auto 96px
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 32px
+  padding: 40px 48px
+  color: $white
+  background: $deepPurple
+  border-bottom: 8px solid $purple
+  border-radius: 40px
+  font-family: var(--font-onest)
+  @media only screen and (max-width: 700px)
+    width: 90vw
+    flex-direction: column
+    align-items: flex-start
+    border-radius: 24px
+    padding: 28px 20px
+
+.kicker
+  color: $cyan
+  font-size: 13px
+  font-weight: 600
+  letter-spacing: 0.08em
+  text-transform: uppercase
+
+.title
+  margin: 8px 0 12px
+  font-size: clamp(48px, 7vw, 88px)
+  font-weight: 800
+  line-height: 0.9
+  letter-spacing: -0.05em
+  text-transform: uppercase
+
+.dot
+  color: $cyan
+
+.text
+  max-width: 560px
+  color: $light
+  font-size: 18px
+  line-height: 1.45
+
+.button
+  flex-shrink: 0
+  padding: 14px 24px
+  border-radius: 999px
+  background: $cyan
+  color: $ink
+  font-weight: 700
+  transition: transform 0.15s
+  &:hover
+    transform: translateY(-2px)
+  &:focus-visible
+    outline: 2px solid $white
+    outline-offset: 3px
+  @media (prefers-reduced-motion: reduce)
+    transition: none
