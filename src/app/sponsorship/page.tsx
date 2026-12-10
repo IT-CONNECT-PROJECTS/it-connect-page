@@ -6,8 +6,8 @@ import { mailto } from '@/app/demo-day/data';
 import { Footer, Photos, Stats, TopBar } from '@/app/demo-day/parts';
 import styles from '@/app/demo-day/styles.module.sass';
 
-const title = 'Partner with IT Connect';
-const description = 'Sponsorship and partnerships with IT Connect, the IT community of Belgrade: turnkey meetups, joint events, podcasts and content, speakers, ads in our channels.';
+const title = 'Sponsorship & partnerships';
+const description = 'Make events together with IT Connect, the IT community of Belgrade: sponsorship, joint meetups, speakers, podcasts and posts in our channels.';
 
 export const metadata: Metadata = {
   title,
@@ -16,71 +16,62 @@ export const metadata: Metadata = {
   openGraph: { url: '/sponsorship', title, description, images: '/opengraph-image' },
 };
 
-const partnerMail = mailto('Partnership with IT Connect');
+const sponsorMail = mailto('Partnership with IT Connect');
 
 const formats = [
   'Meetups', 'Workshops', 'Networking nights', 'Debates', 'IT battles', 'Lunches',
   'Connect Fridays', 'Parties', 'Podcasts', 'Conferences',
 ];
 
-const offers = [
+const steps = [
   {
-    tag: 'Events',
-    title: 'Turnkey meetups',
-    text: 'You bring the topic, we handle the rest: speakers, venue, promotion, audience, hosting, photos.',
+    title: 'We bring the community',
+    text: '7000+ IT people, the formats, the hosts, the promotion and years of running events in Belgrade.',
   },
   {
-    tag: 'Events',
-    title: 'Joint events',
-    text: 'Co-host a meetup, a workshop or a party with us, under both brands.',
+    title: 'You bring what you have',
+    text: 'Support, a venue, your expertise, your speakers, your product. Whatever fits.',
   },
   {
-    tag: 'Events',
-    title: 'Big formats',
-    text: 'We started and ran TEDx Savski Venac. Conference-scale is something we can do.',
-  },
-  {
-    tag: 'Production',
-    title: 'Podcasts & video',
-    text: 'We record podcasts with guests and can make one with you or about you. Photos and clips too.',
-  },
-  {
-    tag: 'People',
-    title: 'Speakers & experts',
-    text: 'Your team on our stage as speakers, judges or experts. Or we find speakers for your event.',
-  },
-  {
-    tag: 'Reach',
-    title: 'Ads in our channels',
-    text: 'Posts and mentions across IT Connect channels and at our events, online and offline.',
+    title: 'We make it together',
+    text: 'One event or a whole season. The community gets a great evening, you get to be part of it.',
   },
 ];
 
-const audiences = [
-  {
-    title: 'Tech companies',
-    text: 'Hiring, employer brand, a stage for your engineers.',
-  },
+const benefits = [
+  { title: 'A speaker slot', text: 'Someone from your team gives a talk at a joint event.' },
+  { title: 'Your brand on stage', text: 'Logo on screens and materials, a thank-you from the host.' },
+  { title: 'Posts in our channels', text: 'Announcements and a dedicated post about you to 7000+ members.' },
+  { title: 'Experts & judges', text: 'Your people on the panel at debates, battles and pitch nights.' },
+  { title: 'Content', text: 'A podcast episode with your guest, photos and clips from the event.' },
+  { title: 'The audience', text: 'Developers, designers, PMs and founders. For hiring or for your product.' },
+];
+
+const fits = [
+  { title: 'Tech companies', text: 'Hiring, employer brand, a stage for your engineers.' },
   {
     title: 'Banks & fintech',
     text: 'Meet thousands of IT professionals who moved to Serbia and need a bank, a card and a mortgage.',
   },
-  {
-    title: 'Products & services',
-    text: 'Get your product in front of people who build things every day.',
-  },
-  {
-    title: 'Venues',
-    text: 'We bring a full room of IT people to your space, on a regular basis.',
-  },
+  { title: 'Products & services', text: 'Get your product in front of people who build things every day.' },
+  { title: 'Venues', text: 'We bring a full room of IT people to your space.' },
 ];
 
 const partners = [
-  'Foursquare', 'Yandex', 'Startit', 'Heap Space', 'Mercury', 'PM Club', 'Blize',
+  'Semrush', 'Foursquare', 'Yandex', 'Startit', 'Heap Space', 'Mercury', 'PM Club', 'Blize',
   'Hub Terazije', 'Omnipet', 'HAOS Community Space', 'CDT Hub',
 ];
 
-const forms = ['Money', 'Venue', 'Food & drinks', 'Prizes', 'Your product or credits', 'Your people', 'A joint project'];
+const forms = ['Money', 'Venue', 'Food & drinks', 'Prizes', 'Your product or credits', 'Your people'];
+
+const together = [
+  { title: 'Joint meetups', text: 'Your topic and your experts, our audience and our format.' },
+  { title: 'Workshops', text: 'Hands-on sessions where your team teaches what it does best.' },
+  { title: 'Debates & battles', text: 'Your people on stage or on the panel, in a format the community loves.' },
+  { title: 'Podcasts & video', text: 'We record podcasts with guests and can make an episode together.' },
+  { title: 'Speakers', text: 'We know a lot of people in the Belgrade IT scene and help find the right ones.' },
+  { title: 'Big formats', text: 'We started and ran TEDx Savski Venac. Bigger projects are on the table too.' },
+];
 
 export default function SponsorshipPage() {
   return (
@@ -92,14 +83,14 @@ export default function SponsorshipPage() {
       <section className={styles.hero}>
         <p className={styles.kicker}>Sponsorship & partnerships</p>
         <h1 className={styles.heroTitleSmall}>
-          We make events. Let’s make yours<span className={styles.dot}>.</span>
+          Let’s make events together<span className={styles.dot}>.</span>
         </h1>
         <p className={styles.lead}>
-          IT Connect is the IT community of Belgrade. We run dozens of events a year in all kinds of formats,
-          and we are flexible about how we work with partners. Tell us what you need, and we’ll figure out the rest.
+          IT Connect is the IT community of Belgrade. We run dozens of events a year
+          and look for sponsors and partners to make them with. We are flexible about how.
         </p>
         <div className={styles.ctaRow}>
-          <a className={styles.button} href={partnerMail}>Email us</a>
+          <a className={styles.button} href={sponsorMail}>Become a partner</a>
         </div>
       </section>
 
@@ -114,11 +105,23 @@ export default function SponsorshipPage() {
       <Stats/>
 
       <section className={styles.block}>
-        <h2 className={styles.sectionTitle}>What we can do for you</h2>
+        <h2 className={styles.sectionTitle}>How it works</h2>
         <div className={styles.grid3}>
-          {offers.map((item) => (
+          {steps.map((step, i) => (
+            <div key={step.title} className={styles.cell}>
+              <span className={styles.tag}>0{i + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.block}>
+        <h2 className={styles.sectionTitle}>What we can do together</h2>
+        <div className={styles.grid3}>
+          {together.map((item) => (
             <div key={item.title} className={styles.cell}>
-              <span className={styles.tag}>{item.tag}</span>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
             </div>
@@ -129,9 +132,21 @@ export default function SponsorshipPage() {
       <Photos/>
 
       <section className={styles.block}>
-        <h2 className={styles.sectionTitle}>Who we work with</h2>
+        <h2 className={styles.sectionTitle}>What you get</h2>
+        <div className={styles.grid3}>
+          {benefits.map((item) => (
+            <div key={item.title} className={styles.cell}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.block}>
+        <h2 className={styles.sectionTitle}>A good fit for</h2>
         <div className={styles.grid4}>
-          {audiences.map((item) => (
+          {fits.map((item) => (
             <div key={item.title} className={styles.cell}>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
@@ -152,7 +167,7 @@ export default function SponsorshipPage() {
         <div>
           <p className={styles.prose}>
             Every partnership is different, so we don’t sell templates.
-            Bring what you have, and we’ll build the format around your goal.
+            Tell us what you can bring and what you want from it.
           </p>
           <ul className={styles.checklist}>
             {forms.map((item) => <li key={item}>{item}</li>)}
@@ -162,9 +177,9 @@ export default function SponsorshipPage() {
 
       <section className={styles.finale}>
         <p className={styles.kicker}>One email is enough</p>
-        <h2 className={styles.finaleTitle}>Tell us what you need.</h2>
+        <h2 className={styles.finaleTitle}>Let’s make the next one together.</h2>
         <div className={styles.ctaRow}>
-          <a className={styles.buttonLight} href={partnerMail}>Write to us →</a>
+          <a className={styles.buttonLight} href={sponsorMail}>Write to us →</a>
         </div>
       </section>
 
