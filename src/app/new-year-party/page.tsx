@@ -7,6 +7,7 @@ import { bebas, lobster } from '@/_styles/partyFonts';
 
 import styles from './styles.module.sass';
 import TicketButton from './TicketButton';
+import ChatButton from './ChatButton';
 
 const title = 'New Year Party: New Year == Old Code';
 const description = 'IT Connect Belgrade community New Year party in 50s–60s style: rock-n-roll, dancing, contests, food and drinks. December 19, central Belgrade.';
@@ -28,10 +29,12 @@ export const metadata: Metadata = {
 const chatLinks = [
   {
     title: 'Join on Telegram',
+    chat: 'telegram',
     url: 'https://t.me/+hTkj7CmZNsBlOTA6',
   },
   {
     title: 'Join on WhatsApp',
+    chat: 'whatsapp',
     url: 'https://chat.whatsapp.com/L0naeSEN3kl6vGLhgryJKA',
   },
 ];
@@ -60,15 +63,7 @@ function ChatButtons() {
   return (
     <div className={styles.buttons}>
       {chatLinks.map((link) => (
-        <a
-          key={link.url}
-          href={link.url}
-          target="_blank"
-          rel="noreferrer"
-          className={styles.button}
-        >
-          {link.title}
-        </a>
+        <ChatButton key={link.url} title={link.title} url={link.url} chat={link.chat} />
       ))}
     </div>
   );
