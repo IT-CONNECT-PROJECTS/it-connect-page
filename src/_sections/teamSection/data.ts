@@ -97,28 +97,6 @@ export const members: Member[] = [
     avatarHovered: 'vitalii2_yuedtl',
   },
   {
-    name: 'Elizaveta Bychkova',
-    role: 'Backend Engineer',
-    photo: 'lisa',
-    contacts: {
-      instagram: 'lizavettus',
-      linkedin: 'lizavettus',
-      telegram: 'lizavettus',
-    },
-    description: 'Always positive, ready to help everyone, creating a seamless atmosphere in the team',
-    avatar: 'liza1_bjhk5b',
-    avatarHovered: 'liza2_kfzzwg',
-  },
-  {
-    name: 'Ilina Nigmatullina',
-    role: 'Product Manager',
-    photo: 'ilina',
-    contacts: null,
-    description: 'Serious and responsible, with her you can trust every detail that builds success.',
-    avatar: 'ilina1_iibssv',
-    avatarHovered: 'ilina2_gdkqyl',
-  },
-  {
     name: 'Anastasia Toropova',
     role: 'HR Manager',
     photo: 'anastasia',
@@ -143,5 +121,26 @@ export const members: Member[] = [
     avatar: 'Katya_laq66l',
     avatarHovered: 'Katya2_xjb9jq',
   },
-
+  {
+    name: 'Elizaveta Bychkova',
+    role: 'Backend Engineer',
+    photo: 'lisa',
+    contacts: {
+      instagram: 'lizavettus',
+      linkedin: 'lizavettus',
+      telegram: 'lizavettus',
+    },
+    description: 'Always positive, ready to help everyone, creating a seamless atmosphere in the team',
+    avatar: 'liza1_bjhk5b',
+    avatarHovered: 'liza2_kfzzwg',
+  },
+  {
+    name: 'Ilina Nigmatullina',
+    role: 'Product Manager',
+    photo: 'ilina',
+    contacts: null,
+    description: 'Serious and responsible, with her you can trust every detail that builds success.',
+    avatar: 'ilina1_iibssv',
+    avatarHovered: 'ilina2_gdkqyl',
+  },
 ];

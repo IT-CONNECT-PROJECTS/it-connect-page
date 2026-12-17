@@ -29,7 +29,18 @@ export const metadata: Metadata = {
 
 const descriptionText = 'IT community in Belgrade: meetups, networking and conferences. 7000+ members and up to 60 events a year.';
 
-const socialLinks = contactsArray.filter((contact) => contact.title !== 'Email');
+const telegramContact = contactsArray.find((contact) => contact.title === 'Telegram');
+
+const socialLinks = [
+  ...contactsArray
+    .filter((contact) => contact.title !== 'Email')
+    .map((contact) => (contact === telegramContact ? { ...contact, title: 'Telegram chat' } : contact)),
+  ...(telegramContact ? [{
+    title: 'Telegram announcements channel',
+    url: 'https://t.me/itconnectchannel',
+    icon: telegramContact.icon,
+  }] : []),
+];
 const emailContact = contactsArray.find((contact) => contact.title === 'Email');
 
 const otherLinks = [
