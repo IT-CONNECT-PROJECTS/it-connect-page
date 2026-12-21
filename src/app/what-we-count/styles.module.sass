@@ -1,0 +1,95 @@
+$accent: #7030A0
+$blue: #00D6E7
+$dark: #1b0b2b
+
+.page
+  width: 100%
+  // body is a flex row with a fixed height, so let the page grow past it
+  height: max-content
+  min-height: 100%
+  flex-shrink: 0
+  display: flex
+  justify-content: center
+  padding: 32px 16px 48px
+  color: white
+  background: radial-gradient(circle at 20% 0%, rgba($blue, 0.2), transparent 45%), radial-gradient(circle at 100% 100%, rgba($accent, 0.5), transparent 55%), $dark
+  font-family: var(--font-onest), sans-serif
+
+  a:focus-visible
+    outline: 2px solid $blue
+    outline-offset: 3px
+
+.content
+  width: 100%
+  max-width: 720px
+  display: flex
+  flex-direction: column
+  gap: 16px
+
+.header
+  display: flex
+  justify-content: space-between
+  align-items: center
+  gap: 16px
+  margin-bottom: 24px
+
+.langLink
+  font-size: 14px
+  opacity: 0.8
+  text-decoration: underline
+
+.title
+  font-family: var(--font-poppins), sans-serif
+  font-size: clamp(32px, 8vw, 48px)
+  font-weight: 700
+  line-height: 1.1
+
+.updated
+  font-size: 14px
+  opacity: 0.6
+
+.section
+  display: flex
+  flex-direction: column
+  gap: 10px
+  margin-top: 16px
+
+.sectionTitle
+  font-family: var(--font-poppins), sans-serif
+  font-size: 22px
+  font-weight: 500
+  line-height: 1.25
+
+.text, .list
+  font-size: 16px
+  line-height: 1.6
+  opacity: 0.9
+  overflow-wrap: anywhere
+
+.list
+  padding-left: 22px
+  display: flex
+  flex-direction: column
+  gap: 8px
+
+.contact
+  margin-top: 24px
+  padding: 16px
+  border-radius: 16px
+  border: 1px solid rgba(255, 255, 255, 0.15)
+  background: rgba(255, 255, 255, 0.08)
+  font-size: 16px
+  line-height: 1.5
+  overflow-wrap: anywhere
+
+  a
+    font-weight: 600
+    text-decoration: underline
+
+.footer
+  display: flex
+  justify-content: space-between
+  gap: 16px
+  margin-top: 32px
+  font-size: 13px
+  opacity: 0.6

@@ -101,6 +101,8 @@ const FooterSection = () => (
           >
             Media Kit
           </Link>
+          <Link href="/what-we-count">What we count</Link>
+          <Link href="/ru/what-we-count">Что мы считаем</Link>
         </Flex>
       </Flex>
 

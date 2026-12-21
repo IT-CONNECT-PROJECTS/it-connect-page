@@ -1,0 +1,183 @@
+export type Lang = 'en' | 'ru';
+
+export type Section = {
+  title: string;
+  paragraphs?: string[];
+  items?: string[];
+};
+
+export type PageContent = {
+  title: string;
+  description: string;
+  heading: string;
+  updated: string;
+  intro: string;
+  sections: Section[];
+  contactLabel: string;
+  backLabel: string;
+  otherLangLabel: string;
+};
+
+export const CONTACT_EMAIL = 'itconnectsocialnetworks@gmail.com';
+
+export const PATHS: Record<Lang, string> = {
+  en: '/what-we-count',
+  ru: '/ru/what-we-count',
+};
+
+export const content: Record<Lang, PageContent> = {
+  en: {
+    title: 'What we count',
+    description:
+      'What data the IT Connect community in Belgrade stores about its members and site visitors, what it does not store, and how to ask for deletion.',
+    heading: 'What we count',
+    updated: 'Last updated: December 2026',
+    intro:
+      'IT Connect is a community of IT people in Belgrade. We count a little, only to see how the community is doing: how many people join, how many come to events, which posts bring people in. This page says plainly what we keep and what we do not. IT Connect is not a registered company: it is run by a team of organizers acting as individuals.',
+    sections: [
+      {
+        title: 'What we keep about community members',
+        paragraphs: [
+          'Our Telegram bot sits in the community chats and counts. About participants it keeps only numbers and dates:',
+        ],
+        items: [
+          'the numeric Telegram id of a person who joined or left a chat, with the date;',
+          'how active that id was each day (counts of messages, not the messages);',
+          'for event sign-ups and check-ins: a one-way hash of a contact (email or Telegram) instead of the contact itself. The hash lets us see that the same person came back; we cannot read the contact from it.',
+        ],
+      },
+      {
+        title: 'What we do not keep about participants',
+        items: [
+          'the text of participants’ messages;',
+          'their names, phone numbers or email addresses in our statistics database.',
+        ],
+        paragraphs: [
+          'One caveat: sign-up forms and spreadsheets for individual events may contain names and contacts that people entered themselves. These stay in the team’s Google Drive and are not copied into the statistics database.',
+        ],
+      },
+      {
+        title: 'What we keep about organizers',
+        paragraphs: [
+          'Organizers do the work of the community, and the team shows everyone’s contribution openly. For organizers we additionally keep a record of what they did (for example, “arranged a venue” or “published a post”) and a link to the message that confirms it.',
+          'We are only starting to build this from organizers’ working chats, and it is not fully running yet. The plan is: texts of organizers’ messages wait in a temporary queue for review, no longer than 30 days, and are not included in backups. After review the text is deleted and only the record and the link stay. Exports of old chats that we use for the first review, and the logs of that review, are deleted 30 days after it is checked.',
+        ],
+      },
+      {
+        title: 'Website',
+        paragraphs: [
+          'This website has no sign-up forms, comments or accounts for visitors. It uses:',
+        ],
+        items: [
+          'PostHog (EU cloud) for page views and clicks on some buttons, such as buying a ticket or joining an event chat. It runs in cookieless mode: it sets no cookies and uses no local storage, session recording is off, and visitors are not identified. Pages of our private back office are excluded. Because there are no cookies, a person who returns the next day looks like a new visitor.',
+          'Google Ads tag (Google Tag Manager), which we use to measure our own ads. Like any Google tag, it can set its own cookies and process data under Google’s own policies.',
+          'Third-party content: the ticket widget of Oblakkarte, ticket pages of the ticket sellers we link to, and images from Cloudinary. These services see your request when you load or open them.',
+        ],
+      },
+      {
+        title: 'Short links',
+        paragraphs: [
+          'Links like itconnect.community/go/… are used in our posts. When someone opens one, we save the time, the device type (mobile or desktop), the country, and whether it looks like a bot or a link preview. We do not save the IP address or the browser string. This tells us how many people came from which post.',
+        ],
+      },
+      {
+        title: 'Our social pages',
+        paragraphs: [
+          'We get statistics of our own pages and accounts (followers, reach, views, likes) only through the official APIs of the platforms, such as Meta (Instagram, Facebook, Threads) and YouTube. We do not scrape. Some of these connections are still being set up. We do not read or store private messages.',
+        ],
+      },
+      {
+        title: 'Where it is stored and who sees it',
+        paragraphs: [
+          'The statistics database is on a server run by the team. Its figures are visible to the organizers. Counts per day that no longer point to a person may stay after a deletion request (see below).',
+        ],
+      },
+      {
+        title: 'Ask us to delete your data',
+        paragraphs: [
+          'Write to us and say which Telegram id or contact you mean. We delete that id and the hash of your contact. Daily totals stay, but they no longer point to you. Data in event spreadsheets in our Google Drive is deleted on request as well.',
+        ],
+      },
+    ],
+    contactLabel: 'Contact for questions and deletion requests:',
+    backLabel: 'Back to the site',
+    otherLangLabel: 'Русская версия',
+  },
+  ru: {
+    title: 'Что мы считаем',
+    description:
+      'Какие данные сообщество IT Connect в Белграде хранит об участниках и посетителях сайта, чего не хранит и как попросить удалить данные.',
+    heading: 'Что мы считаем',
+    updated: 'Обновлено: декабрь 2026',
+    intro:
+      'IT Connect — сообщество айтишников в Белграде. Мы считаем немного и только затем, чтобы видеть, как идут дела: сколько людей вступает, сколько приходит на события, какие посты приводят людей. На этой странице прямо сказано, что мы храним, а что нет. IT Connect не зарегистрированная компания: сообщество ведёт команда организаторов, которые действуют как частные лица.',
+    sections: [
+      {
+        title: 'Что мы храним об участниках сообщества',
+        paragraphs: [
+          'Наш Telegram-бот состоит в чатах сообщества и считает. Об участниках он хранит только числа и даты:',
+        ],
+        items: [
+          'числовой Telegram id человека, который вступил в чат или вышел из него, и дату;',
+          'насколько активен был этот id по дням (количество сообщений, а не сами сообщения);',
+          'для регистраций и отметок на событиях: необратимый хеш контакта (почты или Telegram) вместо самого контакта. По хешу видно, что человек пришёл снова, но прочитать по нему контакт нельзя.',
+        ],
+      },
+      {
+        title: 'Чего мы об участниках не храним',
+        items: [
+          'тексты сообщений участников;',
+          'их имена, телефоны и адреса почты в нашей базе статистики.',
+        ],
+        paragraphs: [
+          'Оговорка: в формах и таблицах регистрации отдельных событий могут быть имена и контакты, которые люди вписали сами. Они остаются в Google Drive команды и в базу статистики не копируются.',
+        ],
+      },
+      {
+        title: 'Что мы храним об организаторах',
+        paragraphs: [
+          'Организаторы делают работу сообщества, и команда открыто показывает вклад каждого. Об организаторах мы дополнительно храним запись о том, что человек сделал (например, «договорился с площадкой» или «выложил пост»), и ссылку на сообщение, которое это подтверждает.',
+          'Разбор рабочих чатов организаторов мы только налаживаем, он ещё не работает полностью. План такой: тексты сообщений организаторов ждут разбора во временной очереди не дольше 30 дней и не попадают в резервные копии. После разбора текст удаляется, остаются запись и ссылка. Выгрузки старых чатов для первого разбора и журналы этого разбора удаляются через 30 дней после сверки.',
+        ],
+      },
+      {
+        title: 'Сайт',
+        paragraphs: [
+          'На сайте нет форм регистрации, комментариев и аккаунтов для посетителей. Он использует:',
+        ],
+        items: [
+          'PostHog (облако в ЕС): просмотры страниц и клики по некоторым кнопкам, например «купить билет» или «вступить в чат события». Работает без cookies: не ставит cookies и не использует локальное хранилище, запись сессий выключена, посетителей он не опознаёт. Страницы закрытого раздела для организаторов исключены. Из-за отсутствия cookies человек, зашедший на следующий день, выглядит как новый посетитель.',
+          'Тег Google Ads (Google Tag Manager): им мы измеряем нашу рекламу. Как и любой тег Google, он может ставить свои cookies и обрабатывает данные по правилам Google.',
+          'Сторонний контент: виджет продажи билетов Oblakkarte, страницы продавцов билетов, на которые мы ссылаемся, и картинки с Cloudinary. Эти сервисы видят ваш запрос, когда вы загружаете или открываете их.',
+        ],
+      },
+      {
+        title: 'Короткие ссылки',
+        paragraphs: [
+          'В постах мы используем ссылки вида itconnect.community/go/… Когда человек открывает такую ссылку, мы записываем время, тип устройства (телефон или компьютер), страну и признак, похоже ли это на бота или предпросмотр ссылки. IP-адрес и строку браузера мы не сохраняем. Так мы узнаём, сколько людей пришло из какого поста.',
+        ],
+      },
+      {
+        title: 'Наши страницы в соцсетях',
+        paragraphs: [
+          'Статистику своих страниц и аккаунтов (подписчики, охват, просмотры, лайки) мы получаем только через официальные API платформ, например Meta (Instagram, Facebook, Threads) и YouTube. Мы ничего не скрапим. Часть этих подключений ещё настраивается. Личные сообщения мы не читаем и не храним.',
+        ],
+      },
+      {
+        title: 'Где это лежит и кто видит',
+        paragraphs: [
+          'База статистики находится на сервере, которым управляет команда. Её цифры видят организаторы. Суммы по дням, которые больше не указывают на человека, после запроса на удаление могут остаться (см. ниже).',
+        ],
+      },
+      {
+        title: 'Как попросить удалить свои данные',
+        paragraphs: [
+          'Напишите нам и укажите, какой Telegram id или контакт вы имеете в виду. Мы удалим этот id и хеш вашего контакта. Суммы по дням останутся, но на вас больше не указывают. Данные в таблицах событий на нашем Google Drive тоже удаляем по просьбе.',
+        ],
+      },
+    ],
+    contactLabel: 'Контакт для вопросов и просьб об удалении:',
+    backLabel: 'На сайт',
+    otherLangLabel: 'English version',
+  },
+};
