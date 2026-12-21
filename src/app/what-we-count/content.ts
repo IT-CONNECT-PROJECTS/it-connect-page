@@ -42,7 +42,7 @@ export const content: Record<Lang, PageContent> = {
           'We are about to start counting event sign-ups, and when we load them we will store a one-way hash of a contact (email or Telegram) instead of the contact itself. The hash will let us see that the same person came back; we will not be able to read the contact from it. Nothing of this kind is stored yet.',
         ],
         items: [
-          'the numeric Telegram id of a person who joined or left a chat, with the date;',
+          'the numeric Telegram id of a person who joined or left a chat, with the date and, if known, the invite link used;',
           'how active that id was each day (counts of messages, not the messages);',
           'for questions asked in chats: the chat id, the number of the message (so the message can be found in the chat), the thread, the time of the question and of the answer, and the numeric Telegram ids of the person who asked and the person who answered. Not the text;',
           'daily counts per id cover messages, questions and replies.',
@@ -81,13 +81,13 @@ export const content: Record<Lang, PageContent> = {
       {
         title: 'Short links',
         paragraphs: [
-          'Links like itconnect.community/go/… are used in our posts. When someone opens one, we save the time, the device type (mobile or desktop), the country, and whether it looks like a bot or a link preview. We do not save the IP address or the browser string. This tells us how many people came from which post.',
+          'Links like itconnect.community/go/… are used in our posts. When someone opens one, we save the time, the device type (mobile or desktop), the country, and whether it looks like a bot or a link preview. We do not save the IP address or the browser string, except in the failure logs described above. This tells us how many people came from which post.',
         ],
       },
       {
         title: 'Our social pages',
         paragraphs: [
-          'We get statistics of our own pages and accounts (followers, reach, views, likes) only through the official APIs of the platforms, such as Meta (Instagram, Facebook, Threads) and YouTube. We do not collect data around the official APIs. Some of these connections are still being set up. We do not read or store private messages.',
+          'We get statistics of our own pages and accounts (followers, reach, views, likes) only through the official APIs of the platforms, such as Meta (Instagram, Facebook, Threads) and YouTube. We do not collect data in any other way. Some of these connections are still being set up. We do not read or store private messages.',
         ],
       },
       {
@@ -99,7 +99,7 @@ export const content: Record<Lang, PageContent> = {
       {
         title: 'Ask us to delete your data',
         paragraphs: [
-          'Write to us and say which Telegram id or contact you mean. We delete the records with your id (joins, daily activity, questions) or detach them from it; only chat-wide totals remain. Data in event spreadsheets in our Google Drive is deleted on request as well.',
+          'Write to us and say which Telegram id or contact you mean. We delete the records with your id (joins, daily activity, questions) or detach them from it; only chat-wide totals remain. Backup copies may still contain the old records until those copies are replaced. Data in event spreadsheets in our Google Drive is deleted on request as well.',
         ],
       },
     ],
@@ -123,7 +123,7 @@ export const content: Record<Lang, PageContent> = {
           'Скоро мы начнём считать регистрации на события: когда мы их загрузим, мы будем хранить необратимый хеш контакта (почты или Telegram) вместо самого контакта. По хешу будет видно, что человек пришёл снова, но прочитать по нему контакт будет нельзя. Сейчас ничего такого не хранится.',
         ],
         items: [
-          'числовой Telegram id человека, который вступил в чат или вышел из него, и дату;',
+          'числовой Telegram id человека, который вступил в чат или вышел из него, дату и, если известно, по какой ссылке-приглашению;',
           'насколько активен был этот id по дням (количество сообщений, а не сами сообщения);',
           'для вопросов, заданных в чатах: id чата, номер сообщения (чтобы найти его в чате), ветку, время вопроса и ответа, числовые Telegram id того, кто спросил, и того, кто ответил. Текста нет;',
           'суточные счётчики по id включают сообщения, вопросы и ответы.',
@@ -162,7 +162,7 @@ export const content: Record<Lang, PageContent> = {
       {
         title: 'Короткие ссылки',
         paragraphs: [
-          'В постах мы используем ссылки вида itconnect.community/go/… Когда человек открывает такую ссылку, мы записываем время, тип устройства (телефон или компьютер), страну и признак, похоже ли это на бота или предпросмотр ссылки. IP-адрес и строку браузера мы не сохраняем. Так мы узнаём, сколько людей пришло из какого поста.',
+          'В постах мы используем ссылки вида itconnect.community/go/… Когда человек открывает такую ссылку, мы записываем время, тип устройства (телефон или компьютер), страну и признак, похоже ли это на бота или предпросмотр ссылки. IP-адрес и строку браузера мы не сохраняем, кроме журналов сбоев, о которых сказано выше. Так мы узнаём, сколько людей пришло из какого поста.',
         ],
       },
       {
@@ -180,7 +180,7 @@ export const content: Record<Lang, PageContent> = {
       {
         title: 'Как попросить удалить свои данные',
         paragraphs: [
-          'Напишите нам и укажите, какой Telegram id или контакт вы имеете в виду. Мы удалим записи с вашим id (вступления, суточную активность, вопросы) или отвяжем их от него; останутся только общие итоги по чатам. Данные в таблицах событий на нашем Google Drive тоже удаляем по просьбе.',
+          'Напишите нам и укажите, какой Telegram id или контакт вы имеете в виду. Мы удалим записи с вашим id (вступления, суточную активность, вопросы) или отвяжем их от него; останутся только общие итоги по чатам. В резервных копиях старые записи могут оставаться, пока эти копии не сменятся новыми. Данные в таблицах событий на нашем Google Drive тоже удаляем по просьбе.',
         ],
       },
     ],
