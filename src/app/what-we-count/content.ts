@@ -52,7 +52,7 @@ export const content: Record<Lang, PageContent> = {
         title: 'What we do not keep about participants',
         paragraphs: [
           'In our statistics database we do not keep:',
-          'Two exceptions. First, if the bot or the short-link process fails, its technical log can keep the whole incoming request for up to 14 days. For the bot this includes the message text and the sender’s name; for short links, the IP address and the browser string. Successful runs are not saved. Second, sign-up forms and spreadsheets for individual events may contain names and contacts that people entered themselves. These stay in the team’s Google Drive and are not copied into the statistics database.',
+          'One exception: sign-up forms and spreadsheets for individual events may contain names and contacts that people entered themselves. These stay in the team’s Google Drive and are not copied into the statistics database.',
         ],
         items: [
           'the text of participants’ messages;',
@@ -81,7 +81,7 @@ export const content: Record<Lang, PageContent> = {
       {
         title: 'Short links',
         paragraphs: [
-          'Links like itconnect.community/go/… are used in our posts. When someone opens one, we save the time, the device type (mobile or desktop), the country, and whether it looks like a bot or a link preview. We do not save the IP address or the browser string, except in the failure logs described above. This tells us how many people came from which post.',
+          'Links like itconnect.community/go/… are used in our posts. When someone opens one, we save the time, the device type (mobile or desktop), the country, and whether it looks like a bot or a link preview. We do not save the IP address or the browser string. This tells us how many people came from which post.',
         ],
       },
       {
@@ -133,7 +133,7 @@ export const content: Record<Lang, PageContent> = {
         title: 'Чего мы об участниках не храним',
         paragraphs: [
           'В нашей базе статистики мы не храним:',
-          'Два исключения. Первое: если бот или обработчик коротких ссылок даёт сбой, его технический журнал может хранить весь входящий запрос до 14 дней. У бота это включает текст сообщения и имя отправителя, у коротких ссылок IP-адрес и строку браузера. Успешные запуски не сохраняются. Второе: в формах и таблицах регистрации отдельных событий могут быть имена и контакты, которые люди вписали сами. Они остаются в Google Drive команды и в базу статистики не копируются.',
+          'Одно исключение: в формах и таблицах регистрации отдельных событий могут быть имена и контакты, которые люди вписали сами. Они остаются в Google Drive команды и в базу статистики не копируются.',
         ],
         items: [
           'тексты сообщений участников;',
@@ -162,7 +162,7 @@ export const content: Record<Lang, PageContent> = {
       {
         title: 'Короткие ссылки',
         paragraphs: [
-          'В постах мы используем ссылки вида itconnect.community/go/… Когда человек открывает такую ссылку, мы записываем время, тип устройства (телефон или компьютер), страну и признак, похоже ли это на бота или предпросмотр ссылки. IP-адрес и строку браузера мы не сохраняем, кроме журналов сбоев, о которых сказано выше. Так мы узнаём, сколько людей пришло из какого поста.',
+          'В постах мы используем ссылки вида itconnect.community/go/… Когда человек открывает такую ссылку, мы записываем время, тип устройства (телефон или компьютер), страну и признак, похоже ли это на бота или предпросмотр ссылки. IP-адрес и строку браузера мы не сохраняем. Так мы узнаём, сколько людей пришло из какого поста.',
         ],
       },
       {
