@@ -39,27 +39,31 @@ export const content: Record<Lang, PageContent> = {
         title: 'What we keep about community members',
         paragraphs: [
           'Our Telegram bot sits in the community chats and counts. About participants it keeps only numbers and dates:',
+          'We are about to start counting event sign-ups, and when we load them we will store a one-way hash of a contact (email or Telegram) instead of the contact itself. The hash will let us see that the same person came back; we will not be able to read the contact from it. Nothing of this kind is stored yet.',
         ],
         items: [
           'the numeric Telegram id of a person who joined or left a chat, with the date;',
           'how active that id was each day (counts of messages, not the messages);',
-          'for event sign-ups and check-ins: a one-way hash of a contact (email or Telegram) instead of the contact itself. The hash lets us see that the same person came back; we cannot read the contact from it.',
+          'for questions asked in chats: the chat id, the number of the message (so the message can be found in the chat), the thread, the time of the question and of the answer, and the numeric Telegram ids of the person who asked and the person who answered. Not the text;',
+          'daily counts per id cover messages, questions and replies.',
         ],
       },
       {
         title: 'What we do not keep about participants',
+        paragraphs: [
+          'In our statistics database we do not keep:',
+          'Two exceptions. First, if the bot or the short-link process fails, its technical log can keep the whole incoming request for up to 14 days. For the bot this includes the message text and the sender’s name; for short links, the IP address and the browser string. Successful runs are not saved. Second, sign-up forms and spreadsheets for individual events may contain names and contacts that people entered themselves. These stay in the team’s Google Drive and are not copied into the statistics database.',
+        ],
         items: [
           'the text of participants’ messages;',
-          'their names, phone numbers or email addresses in our statistics database.',
-        ],
-        paragraphs: [
-          'One caveat: sign-up forms and spreadsheets for individual events may contain names and contacts that people entered themselves. These stay in the team’s Google Drive and are not copied into the statistics database.',
+          'their names, phone numbers or email addresses;',
+          'IP addresses or browser strings of people who open short links.',
         ],
       },
       {
         title: 'What we keep about organizers',
         paragraphs: [
-          'Organizers do the work of the community, and the team shows everyone’s contribution openly. For organizers we additionally keep a record of what they did (for example, “arranged a venue” or “published a post”) and a link to the message that confirms it.',
+          'Organizers do the work of the community, and the team shows everyone’s contribution openly. For organizers we keep their name, role, Telegram and other public handles, and numeric Telegram id. We also keep a record of what they did (for example, “arranged a venue” or “published a post”) and a link to the message that confirms it.',
           'We are only starting to build this from organizers’ working chats, and it is not fully running yet. The plan is: texts of organizers’ messages wait in a temporary queue for review, no longer than 30 days, and are not included in backups. After review the text is deleted and only the record and the link stay. Exports of old chats that we use for the first review, and the logs of that review, are deleted 30 days after it is checked.',
         ],
       },
@@ -83,19 +87,19 @@ export const content: Record<Lang, PageContent> = {
       {
         title: 'Our social pages',
         paragraphs: [
-          'We get statistics of our own pages and accounts (followers, reach, views, likes) only through the official APIs of the platforms, such as Meta (Instagram, Facebook, Threads) and YouTube. We do not scrape. Some of these connections are still being set up. We do not read or store private messages.',
+          'We get statistics of our own pages and accounts (followers, reach, views, likes) only through the official APIs of the platforms, such as Meta (Instagram, Facebook, Threads) and YouTube. We do not collect data around the official APIs. Some of these connections are still being set up. We do not read or store private messages.',
         ],
       },
       {
         title: 'Where it is stored and who sees it',
         paragraphs: [
-          'The statistics database is on a server run by the team. Its figures are visible to the organizers. Counts per day that no longer point to a person may stay after a deletion request (see below).',
+          'The statistics database is on a server run by the team. Its figures are visible to the organizers.',
         ],
       },
       {
         title: 'Ask us to delete your data',
         paragraphs: [
-          'Write to us and say which Telegram id or contact you mean. We delete that id and the hash of your contact. Daily totals stay, but they no longer point to you. Data in event spreadsheets in our Google Drive is deleted on request as well.',
+          'Write to us and say which Telegram id or contact you mean. We delete the records with your id (joins, daily activity, questions) or detach them from it; only chat-wide totals remain. Data in event spreadsheets in our Google Drive is deleted on request as well.',
         ],
       },
     ],
@@ -116,27 +120,31 @@ export const content: Record<Lang, PageContent> = {
         title: 'Что мы храним об участниках сообщества',
         paragraphs: [
           'Наш Telegram-бот состоит в чатах сообщества и считает. Об участниках он хранит только числа и даты:',
+          'Скоро мы начнём считать регистрации на события: когда мы их загрузим, мы будем хранить необратимый хеш контакта (почты или Telegram) вместо самого контакта. По хешу будет видно, что человек пришёл снова, но прочитать по нему контакт будет нельзя. Сейчас ничего такого не хранится.',
         ],
         items: [
           'числовой Telegram id человека, который вступил в чат или вышел из него, и дату;',
           'насколько активен был этот id по дням (количество сообщений, а не сами сообщения);',
-          'для регистраций и отметок на событиях: необратимый хеш контакта (почты или Telegram) вместо самого контакта. По хешу видно, что человек пришёл снова, но прочитать по нему контакт нельзя.',
+          'для вопросов, заданных в чатах: id чата, номер сообщения (чтобы найти его в чате), ветку, время вопроса и ответа, числовые Telegram id того, кто спросил, и того, кто ответил. Текста нет;',
+          'суточные счётчики по id включают сообщения, вопросы и ответы.',
         ],
       },
       {
         title: 'Чего мы об участниках не храним',
+        paragraphs: [
+          'В нашей базе статистики мы не храним:',
+          'Два исключения. Первое: если бот или обработчик коротких ссылок даёт сбой, его технический журнал может хранить весь входящий запрос до 14 дней. У бота это включает текст сообщения и имя отправителя, у коротких ссылок IP-адрес и строку браузера. Успешные запуски не сохраняются. Второе: в формах и таблицах регистрации отдельных событий могут быть имена и контакты, которые люди вписали сами. Они остаются в Google Drive команды и в базу статистики не копируются.',
+        ],
         items: [
           'тексты сообщений участников;',
-          'их имена, телефоны и адреса почты в нашей базе статистики.',
-        ],
-        paragraphs: [
-          'Оговорка: в формах и таблицах регистрации отдельных событий могут быть имена и контакты, которые люди вписали сами. Они остаются в Google Drive команды и в базу статистики не копируются.',
+          'их имена, телефоны и адреса почты;',
+          'IP-адреса и строки браузера тех, кто открывает короткие ссылки.',
         ],
       },
       {
         title: 'Что мы храним об организаторах',
         paragraphs: [
-          'Организаторы делают работу сообщества, и команда открыто показывает вклад каждого. Об организаторах мы дополнительно храним запись о том, что человек сделал (например, «договорился с площадкой» или «выложил пост»), и ссылку на сообщение, которое это подтверждает.',
+          'Организаторы делают работу сообщества, и команда открыто показывает вклад каждого. Об организаторах мы храним имя, роль, Telegram и другие публичные аккаунты и числовой Telegram id. Кроме того, мы храним запись о том, что человек сделал (например, «договорился с площадкой» или «выложил пост»), и ссылку на сообщение, которое это подтверждает.',
           'Разбор рабочих чатов организаторов мы только налаживаем, он ещё не работает полностью. План такой: тексты сообщений организаторов ждут разбора во временной очереди не дольше 30 дней и не попадают в резервные копии. После разбора текст удаляется, остаются запись и ссылка. Выгрузки старых чатов для первого разбора и журналы этого разбора удаляются через 30 дней после сверки.',
         ],
       },
@@ -160,19 +168,19 @@ export const content: Record<Lang, PageContent> = {
       {
         title: 'Наши страницы в соцсетях',
         paragraphs: [
-          'Статистику своих страниц и аккаунтов (подписчики, охват, просмотры, лайки) мы получаем только через официальные API платформ, например Meta (Instagram, Facebook, Threads) и YouTube. Мы ничего не скрапим. Часть этих подключений ещё настраивается. Личные сообщения мы не читаем и не храним.',
+          'Статистику своих страниц и аккаунтов (подписчики, охват, просмотры, лайки) мы получаем только через официальные API платформ, например Meta (Instagram, Facebook, Threads) и YouTube. Мы не собираем данные в обход официальных API. Часть этих подключений ещё настраивается. Личные сообщения мы не читаем и не храним.',
         ],
       },
       {
         title: 'Где это лежит и кто видит',
         paragraphs: [
-          'База статистики находится на сервере, которым управляет команда. Её цифры видят организаторы. Суммы по дням, которые больше не указывают на человека, после запроса на удаление могут остаться (см. ниже).',
+          'База статистики находится на сервере, которым управляет команда. Её цифры видят организаторы.',
         ],
       },
       {
         title: 'Как попросить удалить свои данные',
         paragraphs: [
-          'Напишите нам и укажите, какой Telegram id или контакт вы имеете в виду. Мы удалим этот id и хеш вашего контакта. Суммы по дням останутся, но на вас больше не указывают. Данные в таблицах событий на нашем Google Drive тоже удаляем по просьбе.',
+          'Напишите нам и укажите, какой Telegram id или контакт вы имеете в виду. Мы удалим записи с вашим id (вступления, суточную активность, вопросы) или отвяжем их от него; останутся только общие итоги по чатам. Данные в таблицах событий на нашем Google Drive тоже удаляем по просьбе.',
         ],
       },
     ],
